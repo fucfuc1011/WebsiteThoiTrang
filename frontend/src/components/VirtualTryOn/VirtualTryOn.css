@@ -1,0 +1,330 @@
+/* VirtualTryOn.css - Luxury Fashion Theme */
+
+:root {
+  /* Tông màu chủ đạo: Đen Matte & Vàng Gold */
+  --primary-gradient: linear-gradient(135deg, #000000 0%, #1a1a1a 100%); /* Đen sang trọng */
+  --success-gradient: linear-gradient(135deg, #D4AF37 0%, #B8860B 100%); /* Vàng kim */
+  
+  --error-color: #d32f2f;
+  --success-color: #D4AF37;
+  --text-primary: #111111;
+  --text-secondary: #555555;
+  --border-color: #e5e5e5;
+  --bg-light: #fafafa;
+  
+  /* Shadow tinh tế hơn */
+  --shadow-sm: 0 4px 6px rgba(0, 0, 0, 0.04);
+  --shadow-md: 0 10px 15px rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0 20px 25px rgba(0, 0, 0, 0.12);
+  
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ========== CONTAINER ========== */
+.virtual-tryon-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 40px 20px;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: #ffffff;
+  min-height: 100vh;
+}
+
+/* ========== HEADER ========== */
+.virtual-tryon-header {
+  text-align: center;
+  margin-bottom: 60px;
+  position: relative;
+}
+
+.btn-back {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  background: white;
+  border: 1px solid #e5e5e5;
+  border-radius: var(--radius-sm); /* Vuông vức hơn */
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  transition: var(--transition);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.btn-back:hover {
+  background: #000;
+  color: #fff;
+  border-color: #000;
+}
+
+.header-title {
+  font-size: 2.5rem;
+  font-weight: 300; /* Font mỏng sang trọng */
+  color: #000;
+  margin-bottom: 16px;
+  text-transform: uppercase;
+  letter-spacing: 4px;
+}
+
+.header-subtitle {
+  font-size: 1rem;
+  color: var(--text-secondary);
+  max-width: 600px;
+  margin: 0 auto;
+  letter-spacing: 1px;
+}
+
+.product-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 24px;
+  padding: 12px 24px;
+  background: #fff;
+  border: 1px solid #D4AF37; /* Viền vàng */
+  border-radius: 4px;
+  box-shadow: var(--shadow-sm);
+}
+
+.product-badge-name {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #000;
+  text-transform: uppercase;
+}
+
+/* ========== UPLOAD GRID ========== */
+.upload-form {
+  background: white;
+  border-radius: var(--radius-lg);
+  padding: 0; /* Minimalist */
+}
+
+.upload-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  margin-bottom: 48px;
+}
+
+.upload-card {
+  background: white;
+  padding: 0;
+  transition: var(--transition);
+}
+
+.upload-card-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid #f0f0f0;
+  padding-bottom: 15px;
+}
+
+.upload-card-number {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  background: #000;
+  color: #D4AF37;
+  border-radius: 50%;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.upload-card-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #000;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* ========== UPLOAD ZONE ========== */
+.upload-zone {
+  position: relative;
+  height: 500px; /* Cao hơn để sang trọng */
+  border: 1px dashed #a0a0a0;
+  background: #fcfcfc;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: var(--transition);
+  overflow: hidden;
+}
+
+.upload-zone:hover {
+  border-color: #D4AF37;
+  background: #fffdf5; /* Nền vàng rất nhạt */
+}
+
+.upload-zone.garment-preview {
+  cursor: default;
+  border-style: solid;
+  border-color: #e5e5e5;
+}
+
+.image-preview img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.btn-remove-image {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  width: 36px;
+  height: 36px;
+  background: rgba(0,0,0,0.8);
+  color: #fff;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: var(--transition);
+  z-index: 10;
+}
+
+.btn-remove-image:hover {
+  background: #d32f2f;
+}
+
+/* ========== BUTTONS ========== */
+.action-section {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  margin-bottom: 32px;
+  padding-top: 20px;
+  border-top: 1px solid #f0f0f0;
+}
+
+.btn-primary {
+  background: #000;
+  color: #fff;
+  padding: 16px 40px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 4px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: var(--transition);
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.btn-primary:hover {
+  background: #333;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+}
+
+.btn-secondary {
+  background: #fff;
+  color: #000;
+  padding: 16px 40px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border: 1px solid #e5e5e5;
+  border-radius: 4px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.btn-secondary:hover {
+  border-color: #000;
+  background: #fafafa;
+}
+
+/* ========== LOADING OVERLAY ========== */
+.loading-overlay {
+  background: rgba(255, 255, 255, 0.95);
+}
+
+.loading-spinner {
+  width: 60px;
+  height: 60px;
+  border: 3px solid #f0f0f0;
+  border-top-color: #D4AF37; /* Vàng */
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+.loading-title {
+  color: #000;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  font-weight: 400;
+}
+
+/* ========== RESULT SECTION ========== */
+.result-section {
+  margin-top: 60px;
+  padding: 40px;
+  background: #fff;
+  border: 1px solid #e5e5e5;
+  box-shadow: var(--shadow-lg);
+}
+
+.result-title {
+  color: #000;
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  font-weight: 300;
+}
+
+.result-image-wrapper {
+  border: 1px solid #f0f0f0;
+  padding: 20px;
+}
+
+/* ========== TIPS PANEL ========== */
+.tips-panel {
+  margin-top: 60px;
+  padding: 40px;
+  background: #111; /* Đen tuyền */
+  color: #fff;
+}
+
+.tips-title {
+  color: #D4AF37;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.tip-card {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 1024px) {
+  .upload-grid { grid-template-columns: 1fr; }
+  .upload-zone { height: 400px; }
+}
+
+@media (max-width: 768px) {
+  .header-title { font-size: 1.8rem; }
+  .btn-primary, .btn-secondary { width: 100%; }
+  .action-section { flex-direction: column; }
+  .result-section { padding: 20px; }
+}
